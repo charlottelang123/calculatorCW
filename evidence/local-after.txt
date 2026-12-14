@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/langlece/h-drive/calculatorCW
+collecting ... collected 9 items
+
+test_batch_calculator.py::test_unknown_operator PASSED                   [ 11%]
+test_batch_calculator.py::test_invalid_number PASSED                     [ 22%]
+test_batch_calculator.py::test_division_by_zero PASSED                   [ 33%]
+test_batch_calculator.py::test_valid_input PASSED                        [ 44%]
+test_calculator.py::test_add PASSED                                      [ 55%]
+test_calculator.py::test_divide PASSED                                   [ 66%]
+test_calculator.py::test_subtract PASSED                                 [ 77%]
+test_calculator.py::test_multiply PASSED                                 [ 88%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+============================== 9 passed in 0.06s ===============================
