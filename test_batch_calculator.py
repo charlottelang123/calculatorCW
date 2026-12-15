@@ -7,7 +7,7 @@ def test_invalid_number():
 	assert process_calculation("subtract", "c", "2") == ("ERROR", "", "INVALID_NUMBER")
 
 def test_division_by_zero():
-	assert process_calculation("divide", "6", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
+	assert process_calculation("divide", "5", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
 
 def test_white_space():
 	assert process_calculation(" add ", " 3 ", " 6 ") == ("OK", 9.0, "")

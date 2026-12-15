@@ -46,6 +46,8 @@ in batch calculator as there was no code inside of process_calculation.I
 implemented the correct code for batch_calculator meaning my tests passed and the
 CI code allowed it to pass and merge.]
 
+-
+
 ## 3. Repeatable checks and local hook
 
 - Common check script: [path and invocation used locally and in CI]
@@ -59,7 +61,11 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs: [used commands 
+python3 batch_runner.py data/mixed.csv mixed-results.csv and
+python3 batch_runner.py data/normal.csv results.csv, evidence screenshot of both
+in evidence/ and had correct output when compared to expected results. Within
+the mixed batch it ]
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
