@@ -16,8 +16,8 @@ submit the final CI run as a separate PDF or screenshot.
 
 ## 1. Starting point and Git review
 
-- Starting commit: [hash before coursework changes]
-- Reused lab files, tests and examples: [identify and acknowledge]
+- Starting commit: [e5a3cc808176a7f60da1334ab43bb004a701179d]
+- Reused lab files, tests and examples: [imported batch_calculator and batch_runner from student pack]
 - Feature branch and PR: [name, URL and saved PR file in evidence/]
 - Self-review: [what you checked in the diff and the outcome]
 
@@ -26,13 +26,25 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+- Requirement and retained test: [R7, test_batch_calculator]
+- Expected result and actual failure: [My expected result was for it to fail with an 
+implementation error before I completed batch_calculator and that was what I recieved]
+- Before/fix commits: [before: fix: 9e6db8082bae5c35bf52f2b2842d6e0aca47a804]
+- Failing/passing local runs: [I ran python3 -m pytest -v, before fixing it 
+returned my normal calculator test as a pass but all of my other calculator
+tests as a fail and ]
+- Failing/passing CI runs: [Failing:
+https://github.com/charlottelang123/calculatorCW/actions/runs/49381151051/job/151979856618
+b8e8f350a4e98f35eaaee4303bd469c14729e96a
+Passing:
+https://github.com/charlottelang123/calculatorCW/actions/runs/49387550905/job/152002611370,
+7f469175b79c446d72231250407b6c8f67180ec7 
+and saved files in evidence/]
 - CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Cause and implementation fix: [It was caused by a lack of code implementation
+in batch calculator as there was no code inside of process_calculation.I
+implemented the correct code for batch_calculator meaning my tests passed and the
+CI code allowed it to pass and merge.]
 
 ## 3. Repeatable checks and local hook
 

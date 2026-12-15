@@ -12,34 +12,40 @@ def process_calculation(operation, a_text, b_text):
     error_code = ""
     status = "OK"
     result = ""
+    
+    operation= operation.strip()
+    a_text= a_text.strip()
+    b_text= b_text.strip()
+    errorfound= False
 
-    try: 
-        a_text = float(a_text)
-        b_text = float(b_text)
-    except:
+    if operation not in ("add","divide","subtract","multiply"):
         status = "ERROR"
-        error_code = "INVALID_NUMBER"
-
+        error_code = "UNKNOWN_OPERATION"
+        errorfound= True
     else:
-        if operation == "/":
-
-            if b_text == 0:
-                status = "ERROR"
-                error_code = "DIVISION_BY_ZERO"
-            else:
-                result = divide(a_text,b_text)
-
-        elif operation == "+":
-            result = add(a_text, b_text)
-        
-        elif operation == "-":
-            result = subtract(a_text,b_text)
-
-        elif operation == "*":
-            result = multiply(a_text,b_text)
-
-        else:
+        try: 
+            a_text = float(a_text)
+            b_text = float(b_text)
+        except:
             status = "ERROR"
-            error_code = "UNKNOWN_OPERATION"
-        
+            error_code = "INVALID_NUMBER"
+            errorfound= True
+
+    if operation == "divide" and not errorfound:
+        if b_text == 0:
+            status = "ERROR"
+            error_code = "DIVISION_BY_ZERO"
+        else:
+            result = divide(a_text,b_text)
+
+    elif operation == "add" and not errorfound:
+        result = add(a_text, b_text)
+    
+    elif operation == "subtract" and not errorfound:
+        result = subtract(a_text,b_text)
+
+    elif operation == "multiply" and not errorfound:
+        result = multiply(a_text,b_text)
+
+
     return status, result, error_code
