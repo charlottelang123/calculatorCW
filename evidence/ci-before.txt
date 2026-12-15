@@ -1,0 +1,127 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/langlece/h-drive/calculatorCW
+collecting ... collected 9 items
+
+test_batch_calculator.py::test_unknown_operator FAILED                   [ 11%]
+test_batch_calculator.py::test_invalid_number FAILED                     [ 22%]
+test_batch_calculator.py::test_division_by_zero FAILED                   [ 33%]
+test_batch_calculator.py::test_valid_input FAILED                        [ 44%]
+test_calculator.py::test_add PASSED                                      [ 55%]
+test_calculator.py::test_divide PASSED                                   [ 66%]
+test_calculator.py::test_subtract PASSED                                 [ 77%]
+test_calculator.py::test_multiply PASSED                                 [ 88%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_unknown_operator _____________________________
+
+    def test_unknown_operator():
+>   	assert process_calculation(".", "5", "6") == ("ERROR", "", "UNKNOWN_OPERATION")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:4: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = '.', a_text = '5', b_text = '6'
+
+    def process_calculation(operation, a_text, b_text):
+        """Return (status, result, error_code) for one calculation.
+    
+        Inputs are strings. Trim whitespace and use the four imported lab functions.
+        Success: ("OK", numeric_result, "").
+        The error_code is empty on success because there is no error to report.
+        Error: ("ERROR", "", error_code).
+    
+        Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+        See the brief for the full contract. You may add small helper functions.
+        """
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+_____________________________ test_invalid_number ______________________________
+
+    def test_invalid_number():
+>   	assert process_calculation("/", "a", "2") == ("ERROR", "", "INVALID_NUMBER")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = '/', a_text = 'a', b_text = '2'
+
+    def process_calculation(operation, a_text, b_text):
+        """Return (status, result, error_code) for one calculation.
+    
+        Inputs are strings. Trim whitespace and use the four imported lab functions.
+        Success: ("OK", numeric_result, "").
+        The error_code is empty on success because there is no error to report.
+        Error: ("ERROR", "", error_code).
+    
+        Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+        See the brief for the full contract. You may add small helper functions.
+        """
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+____________________________ test_division_by_zero _____________________________
+
+    def test_division_by_zero():
+>   	assert process_calculation("/", "6", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = '/', a_text = '6', b_text = '0'
+
+    def process_calculation(operation, a_text, b_text):
+        """Return (status, result, error_code) for one calculation.
+    
+        Inputs are strings. Trim whitespace and use the four imported lab functions.
+        Success: ("OK", numeric_result, "").
+        The error_code is empty on success because there is no error to report.
+        Error: ("ERROR", "", error_code).
+    
+        Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+        See the brief for the full contract. You may add small helper functions.
+        """
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+_______________________________ test_valid_input _______________________________
+
+    def test_valid_input():
+>   	assert process_calculation("+", "3", "2") == ("OK", 5.0, "")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_batch_calculator.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+operation = '+', a_text = '3', b_text = '2'
+
+    def process_calculation(operation, a_text, b_text):
+        """Return (status, result, error_code) for one calculation.
+    
+        Inputs are strings. Trim whitespace and use the four imported lab functions.
+        Success: ("OK", numeric_result, "").
+        The error_code is empty on success because there is no error to report.
+        Error: ("ERROR", "", error_code).
+    
+        Check errors in order: UNKNOWN_OPERATION, INVALID_NUMBER, DIVISION_BY_ZERO.
+        See the brief for the full contract. You may add small helper functions.
+        """
+>       raise NotImplementedError("Complete process_calculation for the coursework")
+E       NotImplementedError: Complete process_calculation for the coursework
+
+batch_calculator.py:21: NotImplementedError
+=========================== short test summary info ============================
+FAILED test_batch_calculator.py::test_unknown_operator - NotImplementedError:...
+FAILED test_batch_calculator.py::test_invalid_number - NotImplementedError: C...
+FAILED test_batch_calculator.py::test_division_by_zero - NotImplementedError:...
+FAILED test_batch_calculator.py::test_valid_input - NotImplementedError: Comp...
+========================= 4 failed, 5 passed in 0.07s ==========================
