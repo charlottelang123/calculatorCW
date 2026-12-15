@@ -9,6 +9,23 @@ def test_invalid_number():
 def test_division_by_zero():
 	assert process_calculation("divide", "6", "0") == ("ERROR", "", "DIVISION_BY_ZERO")
 
-def test_valid_input():
+def test_white_space():
+	assert process_calculation(" add ", " 3 ", " 6 ") == ("OK", 9.0, "")
+
+def test_negative():
 	assert process_calculation("multiply", "-3", "2") == ("OK", -6.0, "")
 
+def test_batch_multiply():
+	assert process_calculation("multiply", "3", "15") == ("OK", 45.0, "")
+
+def test_batch_divide():
+	assert process_calculation("divide", "12", "3") == ("OK", 4.0 , "")
+
+def test_batch_subtract():
+	assert process_calculation("subtract", "9.5", "4.2") == ("OK", 5.3 , "")
+
+def test_batch_add():
+	assert process_calculation("add", "7", "8") == ("OK", 15.0 , "")
+
+def test_unknown_priority():
+	assert process_calculation("asd", "ab", "cd") == ("ERROR", "", "UNKNOWN_OPERATION")
