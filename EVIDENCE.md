@@ -68,7 +68,9 @@ python3 batch_runner.py data/normal.csv results.csv, evidence screenshot of both
 in evidence/ and had correct output when compared to expected results. Within
 the mixed batch it had one error as INVALID_NUMBER, this was because there was 
 a letter where it should've been.]
-- Container build/run commands and image tag: [README reference or commands]
+- Container build/run commands and image tag: [I used a container image which
+was built with docker build -t calculator-batch: 1.0. this was the image tag as
+well]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
 - Python version and Docker environment: [what you used]
