@@ -1,9 +1,8 @@
-.git
-.venv
-venv
-__pycache__
-.pytest_cache
+__pycache__/
 *.pyc
+.env
+.venv/
+.pytest_cache/
 evidence/
 docker-results/
 results.csv

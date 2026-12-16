@@ -17,9 +17,17 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: [e5a3cc808176a7f60da1334ab43bb004a701179d]
-- Reused lab files, tests and examples: [imported batch_calculator and batch_runner from student pack]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Reused lab files, tests and examples: [imported batch_calculator, /data,
+EVIDENCE.md, used previous lab work up to week 5 and batch_runner from 
+student pack]
+- Feature branch and PR: [My feature branch was called coursework, URL 
+the image named PR_coursework within evidence shows that I have used this branch,
+example_PR_changes shows the changes done within that PR and files_changed shows
+the files added to and changed within this PR. In my PR I explain some of the
+more vital changes but leaves out the adding of /data, as well as other student
+pack imports and /evidence from the PR explanation]
+- Self-review: [I used git to manage my branch, coursework, and started with up
+week 5 worth of calculator related lab work.]
 
 ## 2. Test failure, diagnosis and fix
 
@@ -28,19 +36,28 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [R7, test_batch_calculator]
 - Expected result and actual failure: [My expected result was for it to fail with an 
-implementation error before I completed batch_calculator and that was what I recieved]
-- Before/fix commits: [before: fix: 9e6db8082bae5c35bf52f2b2842d6e0aca47a804]
+implementation error before I completed batch_calculator and that was what I received]
+- Before/fix commits: [before: b8e8f350a4e98f35eaaee4303bd469c14729e96a
+fix: 9e6db8082bae5c35bf52f2b2842d6e0aca47a804]
 - Failing/passing local runs: [I ran python3 -m pytest -v, before fixing it 
-returned my normal calculator test as a pass but all of my other calculator
-tests as a fail and ]
+returned my normal calculator test as a pass but all of my batch calculator
+tests as a fail and after implementing code, that flagged all of the errors 
+required and if none were found then called the original calculator code, it
+passed the tests.]
 - Failing/passing CI runs: [Failing:
 https://github.com/charlottelang123/calculatorCW/actions/runs/49381151051/job/151979856618
 b8e8f350a4e98f35eaaee4303bd469c14729e96a
 Passing:
 https://github.com/charlottelang123/calculatorCW/actions/runs/49387550905/job/152002611370,
 7f469175b79c446d72231250407b6c8f67180ec7 
-and saved files in evidence/]
-- CI diagnosis: [event, runner, job, failed step and useful log message]
+my failed CI run is saved in /evidence as failed_ci_run.png along with a 
+local-before.txt file showing the failure to pass before implementing, and a 
+local-after.txt file]
+- CI diagnosis: [The event that triggered the test fail was the lack of
+implementation within process_calculation, it ran using ubuntu-latest in the 
+tests job. The Run the tests step failed through all of my batch_calculator tests
+due to the lac of implementation meaning none of the tests were producing the 
+correct answer.]
 - Cause and implementation fix: [It was caused by a lack of code implementation
 in batch calculator as there was no code inside of process_calculation.I
 implemented the correct code for batch_calculator meaning my tests passed and the
@@ -66,7 +83,7 @@ commit attempt has no new commit hash; identify its base commit and changes.
 python3 batch_runner.py data/mixed.csv mixed-results.csv and
 python3 batch_runner.py data/normal.csv results.csv, evidence screenshot of both
 in evidence/ and had correct output when compared to expected results. Within
-the mixed batch it had one error as INVALID_NUMBER, this was because there was 
+the mixed batch it had one of the errors as INVALID_NUMBER, this was because there was 
 a letter where it should've been.]
 - Container build/run commands and image tag: [I used a container image which
 was built with docker build -t calculator-batch: 1.0. this was the image tag as
