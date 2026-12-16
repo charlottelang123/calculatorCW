@@ -52,7 +52,8 @@ CI code allowed it to pass and merge.]
 
 - Common check script: [path and invocation used locally and in CI]
 - Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
+- Blocked commit attempt: [short transcript, 
+c465a851f6e8d56cc838c6c2f780636e1f66f1e6 and working-tree state]
 - Permitted commit after the fix: [short transcript and resulting hash]
 - Hook limitations and independent CI checks: [your explanation]
 
@@ -65,7 +66,8 @@ commit attempt has no new commit hash; identify its base commit and changes.
 python3 batch_runner.py data/mixed.csv mixed-results.csv and
 python3 batch_runner.py data/normal.csv results.csv, evidence screenshot of both
 in evidence/ and had correct output when compared to expected results. Within
-the mixed batch it ]
+the mixed batch it had one error as INVALID_NUMBER, this was because there was 
+a letter where it should've been.]
 - Container build/run commands and image tag: [README reference or commands]
 - Input/output transfer: [how files enter and leave the container]
 - Mixed-run interpretation: [summary, one error and later successful records]
