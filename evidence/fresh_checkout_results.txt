@@ -1,0 +1,120 @@
+langlece@vdi-scc-sfl-067:~$ cd h-drive
+langlece@vdi-scc-sfl-067:~/h-drive$ cd calculatorCWclean
+langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ source /opt/python-venv/sccm-4910/bin/activate
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ python3 calculator.py
+First number: 6
+Operator (+ - * /): 
+Second number: 5
+Unknown operator: 
+First number: 7
+Operator (+ - * /): +
+Second number: 8
+Result: 15.0
+First number: ^CTraceback (most recent call last):
+  File "/home/langlece/h-drive/calculatorCWclean/calculator.py", line 30, in <module>
+    main()
+  File "/home/langlece/h-drive/calculatorCWclean/calculator.py", line 15, in main
+    a = float(input("First number: "))
+              ^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ ./check.sh
+=== Calculator quality gate ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /opt/python-venv/sccm-4910/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/langlece/h-drive/calculatorCWclean
+collected 15 items                                                             
+
+test_batch_calculator.py::test_unknown_operator PASSED                   [  6%]
+test_batch_calculator.py::test_invalid_number PASSED                     [ 13%]
+test_batch_calculator.py::test_division_by_zero PASSED                   [ 20%]
+test_batch_calculator.py::test_white_space PASSED                        [ 26%]
+test_batch_calculator.py::test_negative PASSED                           [ 33%]
+test_batch_calculator.py::test_batch_multiply PASSED                     [ 40%]
+test_batch_calculator.py::test_batch_divide PASSED                       [ 46%]
+test_batch_calculator.py::test_batch_subtract PASSED                     [ 53%]
+test_batch_calculator.py::test_batch_add PASSED                          [ 60%]
+test_batch_calculator.py::test_unknown_priority PASSED                   [ 66%]
+test_calculator.py::test_add PASSED                                      [ 73%]
+test_calculator.py::test_divide PASSED                                   [ 80%]
+test_calculator.py::test_subtract PASSED                                 [ 86%]
+test_calculator.py::test_multiply PASSED                                 [ 93%]
+test_calculator.py::test_divide_uneven PASSED                            [100%]
+
+============================== 15 passed in 0.06s ==============================
+QUALITY GATE PASSED
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ echo $?
+0
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ python3 batch_runner.py data/normal.csv results.csv
+Processed 6 records: 6 succeeded, 0 failed.
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ python3 batch_runner.py data/mixed.csv mixed-results.csv
+Record 2: DIVISION_BY_ZERO
+Record 4: UNKNOWN_OPERATION
+Record 5: INVALID_NUMBER
+Record 8: INVALID_NUMBER
+Processed 8 records: 4 succeeded, 4 failed.
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ git config core.hooksPath hooks
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ docker build -t calculator-batch:1.0 .
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+STEP 1/6: FROM python:3.12.3-slim
+Resolved "python" as an alias (/etc/containers/registries.conf.d/shortnames.conf)
+Trying to pull docker.io/library/python:3.12.3-slim...
+Getting image source signatures
+Copying blob 09f376ebb190 done   | 
+Copying blob 3cf9507408dc done   | 
+Copying blob 2e133733af76 done   | 
+Copying blob ded8879d9a79 done   | 
+Copying blob 276709cbedc1 done   | 
+Copying config cf001c2f8a done   | 
+Writing manifest to image destination
+STEP 2/6: WORKDIR /app
+--> dbed6b9b23d4
+STEP 3/6: COPY calculator.py .
+--> 6b48a4893cfe
+STEP 4/6: COPY batch_calculator.py .
+--> c32ba29500ed
+STEP 5/6: COPY batch_runner.py .
+--> fdfc147ef06b
+STEP 6/6: ENTRYPOINT ["python", "batch_runner.py"]
+COMMIT calculator-batch:1.0
+--> 3fea448cc741
+Successfully tagged localhost/calculator-batch:1.0
+3fea448cc741970dae02cab31eb195449efd5fc245649a60de473757ff60e55b
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ mkdir -p docker-result
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ docker run --rm -v "$PWD/data:/app/data:ro"  -v "$PWD/docker-result:/app/output" calculator-batch:1.0 data/normal.csv output/normal-results.csv
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+Processed 6 records: 6 succeeded, 0 failed.
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ docker run --rm -v "$PWD/data:/app/data:ro"  -v "$PWD/docker-result:/app/output" calculator-batch:1.0 data/mixed.csv output/mixed-results.csv
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+Record 2: DIVISION_BY_ZERO
+Record 4: UNKNOWN_OPERATION
+Record 5: INVALID_NUMBER
+Record 8: INVALID_NUMBER
+Processed 8 records: 4 succeeded, 4 failed.
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ docker build -t calculator:ci .
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+STEP 1/6: FROM python:3.12.3-slim
+STEP 2/6: WORKDIR /app
+--> Using cache dbed6b9b23d4828ee492409bdfe7551acbfc7b7142d4e6fe9f17abf0280b2689
+--> dbed6b9b23d4
+STEP 3/6: COPY calculator.py .
+--> Using cache 6b48a4893cfeef098904ab7d4c4353efa44b835a94712f80f808817d419397c7
+--> 6b48a4893cfe
+STEP 4/6: COPY batch_calculator.py .
+--> Using cache c32ba29500edb9a6e9572523fc32d18694314324ad9f3e67d288334f0e45a9f9
+--> c32ba29500ed
+STEP 5/6: COPY batch_runner.py .
+--> Using cache fdfc147ef06b2d641b6ecf510d815408ee0dbbf4be409127ed40d055691a689c
+--> fdfc147ef06b
+STEP 6/6: ENTRYPOINT ["python", "batch_runner.py"]
+--> Using cache 3fea448cc741970dae02cab31eb195449efd5fc245649a60de473757ff60e55b
+COMMIT calculator:ci
+--> 3fea448cc741
+Successfully tagged localhost/calculator:ci
+Successfully tagged localhost/calculator-batch:1.0
+3fea448cc741970dae02cab31eb195449efd5fc245649a60de473757ff60e55b
+(sccm-4910) langlece@vdi-scc-sfl-067:~/h-drive/calculatorCWclean$ ./ci/smoke_check.sh
+Emulate Docker CLI using podman. Create /etc/containers/nodocker to quiet msg.
+Processed 4 records: 4 succeeded, 0 failed.
+SMOKE TEST PASSED

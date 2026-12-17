@@ -48,7 +48,8 @@ Run: python3 calculator.py
 
 Enter the first number, operator (+ - \* /), then second number.
 
-The program prints Result: followed by the answer.
+The program prints Result: followed by the answer. To quit press control
+C.
 
 ### Running tests
 
@@ -96,13 +97,16 @@ To run the normal batch, run: docker run --rm -v
 calculator-batch:1.0 data/normal.csv output/normal-results.csv
 
 To run the mixed batch, run: docker run --rm -v
-"\$PWD/data:/app/data:ro" -v "\$PWD/docker result:/app/output"
+"\$PWD/data:/app/data:ro" -v "\$PWD/docker-result:/app/output"
 calculator-batch:1.0 data/mixed.csv output/mixed-results.csv
 
 The input is read-only within the container, the output is accessible
 from outside the container in your file that was created.
 
 ### Running the CI smoke test
+
+Run the new container image, which is used for github actions, run:
+docker build -t calculator:ci .
 
 After the previous container set-up steps, run: ./ci/smoke_check.sh
 
