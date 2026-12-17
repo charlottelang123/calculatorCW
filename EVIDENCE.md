@@ -20,13 +20,16 @@ submit the final CI run as a separate PDF or screenshot.
 - Reused lab files, tests and examples: [imported batch_calculator, /data,
 EVIDENCE.md, used previous lab work up to week 5 and batch_runner from 
 student pack]
-- Feature branch and PR: [My feature branch was called coursework, URL 
-the image named PR_coursework within evidence shows that I have used this branch,
-example_PR_changes shows the changes done within that PR and files_changed shows
+- Feature branch and PR: [My feature branch was called coursework, 
+https://github.com/charlottelang123/calculatorCW/pull/3 
+The image named PR_coursework.png within evidence shows that I have used this branch,
+example_PR_changes.png shows the changes done within that PR and files_changed.png shows
 the files added to and changed within this PR. In my PR I explain some of the
 more vital changes but leaves out the adding of /data, as well as other student
-pack imports and /evidence from the PR explanation]
-- Self-review: [I used git to manage my branch, coursework, and started with up
+pack imports and /evidence from the PR explanation. ]
+- Self-review: [I reviewed any changes in my feature branch before merging 
+a pull request.I checked the status and added any extra functionality needed 
+from the student pack. I used git to manage my branch, coursework, and started with up
 week 5 worth of calculator related lab work.]
 
 ## 2. Test failure, diagnosis and fix
@@ -36,7 +39,7 @@ missing feature is acceptable; retain the test in the final suite.
 
 - Requirement and retained test: [R7, test_batch_calculator]
 - Expected result and actual failure: [My expected result was for it to fail with an 
-implementation error before I completed batch_calculator and that was what I received]
+NotImplementedError before I completed batch_calculator and that was what I received]
 - Before/fix commits: [before: b8e8f350a4e98f35eaaee4303bd469c14729e96a
 fix: 9e6db8082bae5c35bf52f2b2842d6e0aca47a804]
 - Failing/passing local runs: [I ran python3 -m pytest -v, before fixing it 
@@ -56,23 +59,35 @@ local-after.txt file]
 - CI diagnosis: [The event that triggered the test fail was the lack of
 implementation within process_calculation, it ran using ubuntu-latest in the 
 tests job. The Run the tests step failed through all of my batch_calculator tests
-due to the lac of implementation meaning none of the tests were producing the 
+due to the lack of implementation meaning none of the tests were producing the 
 correct answer.]
 - Cause and implementation fix: [It was caused by a lack of code implementation
 in batch calculator as there was no code inside of process_calculation.I
 implemented the correct code for batch_calculator meaning my tests passed and the
 CI code allowed it to pass and merge.]
 
--
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, 
-c465a851f6e8d56cc838c6c2f780636e1f66f1e6 and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: [I use ./check.sh, which was created within labs, which 
+runs all of my tests for calculator and batch_calculator and uses set -e to stop
+the script if the tests fail. I use this locally and in my Github actions.]
+- Prerequisites and hook installation: [I activated the virtual environment 
+provided through source /opt/python-venv/sccm-4910/bin/activate. I used the lab
+machines and I changed the loal git hook using git config core.hooksPath hooks.]
+- Blocked commit attempt: [I changed one test in test_batch_calculator to have
+an incorrect answer. When I tried to commit, the pre-commit ran the quality gate
+which showed a failed test and didn't allow me to commit. The evidence is saved 
+as failed_hook.txt in my evidence folder.]
+- Permitted commit after the fix: [I corrected my tests and then ran ./check.sh
+and all tests passed. I then committed and it the pre-commit hook allowed me. The
+demonstration commit code was cb4770d. Its terminal output is saved in evidence 
+as pre-commit-passed.txt. This demonstration was done on a separate branch 
+temporary branch which was deleted afterwards.]
+- Hook limitations and independent CI checks: [Pre-commit gives early feedback
+to prevent committing incorrectly to your local repository. However, hooks can be
+bypassed and therefore can by ignored and pushed through, so it is important to
+have tests within GitHub actions as well to prevent errors being pushed to main]
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
